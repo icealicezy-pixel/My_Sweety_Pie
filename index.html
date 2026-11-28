@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️ | Lin's World</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Quicksand:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-top: #fff2f6;
+      --bg-bottom: #f7e6de;
+      --terminal-bg: #1e1e2e;
+      --terminal-border: #313244;
+      --accent-pink: #ff758f;
+      --accent-hot: #e05272;
+      --accent-soft: #ffb3c1;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --text-dark: #4a3f35;
+      --text-muted: #756358;
+      --text-light: #cdd6f4;
+      --text-green: #a6e3a1;
+      --text-red: #f38ba8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      color: var(--text-dark);
+    }
+
+    /* ================= GATEKEEPER ================= */
+    #gatekeeper {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 80px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #gatekeeper.unlocked {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 2.5px solid #5c3d2e;
+      border-radius: 22px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #5c3d2e;
+      position: relative;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 18px rgba(92, 61, 46, 0.12);
+      transition: all 0.3s ease;
+      text-align: center;
+      max-width: 320px;
+      animation: bubblePop 2.4s ease-in-out infinite;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 11px 10px 0;
+      border-style: solid;
+      border-color: #5c3d2e transparent transparent;
+    }
+
+    .speech-bubble.angry-bubble {
+      background: #ffe3e8;
+      border-color: #d90429;
+      color: #b50322;
+      animation: none;
+    }
+
+    .speech-bubble.angry-bubble::after {
+      border-color: #d90429 transparent transparent;
+    }
+
+    .character-wrapper {
+      width: 235px;
+      height: 230px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    #chibi-body-group {
+      transform-origin: 125px 195px;
+      animation: squashBounce 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    #girl-head-group {
+      transform-origin: 145px 115px;
+      animation: headGreet 3.2s ease-in-out infinite;
+    }
+
+    .hair-strand-left {
+      transform-origin: 110px 92px;
+      animation: hairLeftSway 2.4s ease-in-out infinite;
+    }
+
+    .hair-strand-right {
+      transform-origin: 180px 92px;
+      animation: hairRightSway 2.4s ease-in-out infinite;
+    }
+
+    #girl-wave-hand {
+      transform-origin: 182px 158px;
+      animation: girlWave 1.3s ease-in-out infinite;
+    }
+
+    #bear-wave-arm {
+      transform-origin: 90px 148px;
+      animation: bearWave 1.5s ease-in-out infinite;
+    }
+
+    .heart-1 {
+      transform-origin: 44px 52px;
+      animation: heartFloat1 2.2s ease-in-out infinite;
+    }
+
+    .heart-2 {
+      transform-origin: 64px 28px;
+      animation: heartFloat2 2.6s ease-in-out infinite;
+    }
+
+    .state-angry {
+      display: none;
+    }
+
+    .character-wrapper.is-angry .state-happy {
+      display: none;
+    }
+
+    .character-wrapper.is-angry .state-angry {
+      display: block;
+    }
+
+    .character-wrapper.is-angry #chibi-body-group {
+      animation: angryBounce 0.9s ease-in-out infinite;
+    }
+
+    .character-wrapper.is-angry #girl-head-group {
+      animation: headGrump 1.1s ease-in-out infinite;
+    }
+
+    .character-wrapper.is-angry #girl-wave-hand,
+    .character-wrapper.is-angry #bear-wave-arm {
+      animation: none;
+    }
+
+    .character-wrapper.angry-shake {
+      animation: angryShake 0.45s ease-in-out;
+    }
+
+    .terminal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--terminal-border);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(30, 30, 46, 0.22);
+      overflow: hidden;
+      font-family: 'Fira Code', monospace;
+      font-variant-ligatures: none;
+    }
+
+    .terminal-header {
+      background: #181825;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid var(--terminal-border);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #f38ba8; }
+    .dot.yellow { background: #f9e2af; }
+    .dot.green { background: #a6e3a1; }
+
+    .terminal-title {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: #7f849c;
+    }
+
+    .terminal-body {
+      padding: 18px 20px 22px;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .cmd-line {
+      color: #89b4fa;
+      margin-bottom: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cmd-line::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cmd-sub {
+      color: #f9e2af;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+      animation: blinkStatus 1.15s steps(1, end) infinite;
+    }
+
+    #trigger-btn {
+      width: 100%;
+      background: rgba(255, 117, 143, 0.16);
+      border: 1.5px dashed var(--accent-pink);
+      color: var(--accent-soft);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+    }
+
+    #trigger-btn:hover {
+      background: var(--accent-pink);
+      color: #181825;
+      border-style: solid;
+      transform: translateY(-2px);
+    }
+
+    #keyword-section {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      margin-top: 0;
+    }
+
+    #keyword-section.open {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 15px;
+    }
+
+    .prompt-label {
+      display: block;
+      font-size: 0.8rem;
+      color: #cdd6f4;
+      margin-bottom: 8px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    #keyword-input {
+      flex: 1;
+      min-width: 0;
+      background: #11111b;
+      border: 1.5px solid #45475a;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: #ffffff;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #keyword-input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    #submit-btn {
+      background: var(--accent-pink);
+      color: #11111b;
+      border: none;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    #submit-btn:hover {
+      background: #ff8fa3;
+    }
+
+    #submit-btn:active {
+      transform: scale(0.96);
+    }
+
+    #status-msg {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      min-height: 20px;
+    }
+
+    .status-error { color: var(--text-red); }
+    .status-success { color: var(--text-green); }
+
+    /* ================= MAIN WEBSITE CONTENT ================= */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 84px;
+      animation: fadePop 0.75s ease forwards;
+    }
+
+    #main-content.visible {
+      display: block;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 2px solid #ffd6e0;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(224, 82, 114, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe5ec;
+      color: var(--accent-hot);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.85rem;
+      color: var(--accent-hot);
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1.5px solid #f3d5dc;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(92, 61, 46, 0.07);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #5c3d2e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Timeline Pills & Detail Box */
+    .memory-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .memory-btn {
+      background: #fff7f9;
+      border: 1.5px solid #ffc2d1;
+      color: #5c3d2e;
+      padding: 12px;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .memory-btn span {
+      display: block;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-hot);
+      margin-bottom: 3px;
+    }
+
+    .memory-btn.active,
+    .memory-btn:hover {
+      background: #ff758f;
+      border-color: #ff758f;
+      color: #ffffff;
+    }
+
+    .memory-btn.active span,
+    .memory-btn:hover span {
+      color: #fff0f3;
+    }
+
+    .memory-detail {
+      background: #fff9fa;
+      border-left: 4px solid var(--accent-pink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+    }
+
+    /* ================= MINI-GAME 1: MOOD & CRAVING RADAR ================= */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mood-chip {
+      background: #fff8fa;
+      border: 1.5px solid #ffd1dc;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #5c3d2e;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .mood-chip.selected {
+      background: #ffe5ec;
+      border-color: var(--accent-hot);
+      color: var(--accent-hot);
+      box-shadow: 0 4px 12px rgba(224, 82, 114, 0.14);
+    }
+
+    .radar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .radar-note-input {
+      flex: 1;
+      min-width: 190px;
+      background: #ffffff;
+      border: 1.5px solid #e6c2cb;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .radar-note-input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .primary-action-btn {
+      background: var(--accent-pink);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .primary-action-btn:hover {
+      background: #ff5c7c;
+    }
+
+    .primary-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .radar-output {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .radar-tag {
+      color: #a6e3a1;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .radar-prescription {
+      color: #f9e2af;
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* ================= MINI-GAME 2: CATCH TREATS, DODGE NGAMBEK ================= */
+    .arcade-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+    }
+
+    .hud-stat {
+      background: #fff5f8;
+      border: 1px solid #ffc2d1;
+      color: #5c3d2e;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .arcade-arena {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(180deg, #fff7fa 0%, #fff1f5 100%);
+      border: 2px dashed #ff8fab;
+      border-radius: 18px;
+      overflow: hidden;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .arcade-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 245, 248, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      z-index: 5;
+    }
+
+    .arcade-overlay.hidden {
+      display: none;
+    }
+
+    .arcade-overlay p {
+      font-size: 0.92rem;
+      color: #5c3d2e;
+      margin-bottom: 14px;
+      max-width: 340px;
+      line-height: 1.55;
+    }
+
+    .falling-item {
+      position: absolute;
+      top: -40px;
+      font-size: 1.85rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+    }
+
+    .arcade-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-hot);
+      min-height: 24px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .secondary-btn {
+      background: #ffffff;
+      border: 1.5px solid #5c3d2e;
+      color: #5c3d2e;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #5c3d2e;
+      color: #ffffff;
+    }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes blinkStatus {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.18; }
+    }
+
+    @keyframes squashBounce {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0px); }
+      50% { transform: scaleX(1.03) scaleY(0.96) translateY(3px); }
+    }
+
+    @keyframes headGreet {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      25% { transform: rotate(-3.5deg) translateY(-2px); }
+      50% { transform: rotate(2.5deg) translateY(1px); }
+      75% { transform: rotate(-2deg) translateY(-1px); }
+    }
+
+    @keyframes hairLeftSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes hairRightSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-4deg); }
+    }
+
+    @keyframes girlWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-15deg); }
+    }
+
+    @keyframes bearWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-18deg); }
+    }
+
+    @keyframes heartFloat1 {
+      0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.85; }
+      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes heartFloat2 {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-7px) scale(1.15); opacity: 1; }
+    }
+
+    @keyframes bubblePop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes angryBounce {
+      0%, 100% { transform: scaleX(1.04) scaleY(0.95) translateY(2px); }
+      50% { transform: scaleX(0.98) scaleY(1.03) translateY(-2px); }
+    }
+
+    @keyframes headGrump {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes angryShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-11px) rotate(-3deg); }
+      40% { transform: translateX(11px) rotate(3deg); }
+      60% { transform: translateX(-8px) rotate(-2deg); }
+      80% { transform: translateX(8px) rotate(2deg); }
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="gatekeeper">
+    <div id="speech-bubble" class="speech-bubble">
+      Hai Kakaa~ Lin disinii!^^
+    </div>
+
+    <div id="character" class="character-wrapper" title="Coba ketuk Lin!">
+      <svg viewBox="0 0 245 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <g id="chibi-body-group">
+          <g stroke="#ffffff" stroke-width="10" stroke-linejoin="round" fill="none">
+            <circle cx="145" cy="100" r="46" />
+            <rect x="108" y="142" width="74" height="48" rx="18" />
+            <circle cx="71" cy="148" r="37" />
+          </g>
+
+          <g class="state-happy">
+            <path class="heart-1" d="M44 52 C44 45, 34 45, 34 53 C34 60, 44 66, 44 66 C44 66, 54 60, 54 53 C54 45, 44 45, 44 52 Z" fill="#ff8fa3" />
+            <path class="heart-2" d="M64 28 C64 22, 56 22, 56 29 C56 35, 64 40, 64 40 C64 40, 72 35, 72 29 C72 22, 64 22, 64 28 Z" fill="#ffb3c1" />
+          </g>
+
+          <g class="state-angry" stroke="#e63946" stroke-width="3.5" stroke-linecap="round" fill="none">
+            <path d="M188 32 Q194 40 202 38" />
+            <path d="M204 44 Q196 46 194 54" />
+            <path d="M180 40 Q188 44 186 52" />
+            <path d="M182 30 Q182 38 174 38" />
+          </g>
+
+          <path d="M100 94 Q92 146 98 188 Q120 194 145 190 Q170 194 192 188 Q198 146 190 94 Q182 54 145 54 Q108 54 100 94 Z" fill="#6b442a" stroke="#2d1b12" stroke-width="3.5" stroke-linejoin="round"/>
+
+          <rect x="137" y="133" width="16" height="15" rx="6" fill="#ffe5d9" stroke="#2d1b12" stroke-width="3" />
+
+          <path d="M111 146 Q145 138 179 146 L184 192 Q145 198 106 192 Z" fill="#ff9ebb" stroke="#2d1b12" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M126 144 Q135 157 145 148 Q155 157 164 144" fill="#ffffff" stroke="#2d1b12" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M145 152 L136 147 L136 157 Z" fill="#ff4d6d" stroke="#2d1b12" stroke-width="2"/>
+          <path d="M145 152 L154 147 L154 157 Z" fill="#ff4d6d" stroke="#2d1b12" stroke-width="2"/>
+          <circle cx="145" cy="152" r="3" fill="#ffccd5" stroke="#2d1b12" stroke-width="1.8"/>
+          <circle cx="145" cy="167" r="2.5" fill="#ffffff" stroke="#2d1b12" stroke-width="1.5"/>
+          <circle cx="145" cy="179" r="2.5" fill="#ffffff" stroke="#2d1b12" stroke-width="1.5"/>
+
+          <g id="girl-wave-hand">
+            <path d="M179 152 Q198 142 203 128" stroke="#ff9ebb" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M179 152 Q198 142 203 128" stroke="#2d1b12" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <circle cx="204" cy="126" r="8" fill="#ffe5d9" stroke="#2d1b12" stroke-width="2.8"/>
+          </g>
+
+          <g id="girl-head-group">
+            <circle cx="105" cy="110" r="7" fill="#ffe5d9" stroke="#2d1b12" stroke-width="2.8"/>
+            <circle cx="185" cy="110" r="7" fill="#ffe5d9" stroke="#2d1b12" stroke-width="2.8"/>
+
+            <ellipse cx="145" cy="105" rx="40" ry="35" fill="#ffe5d9" stroke="#2d1b12" stroke-width="3.2"/>
+
+            <path class="hair-strand-left" d="M107 88 Q96 128 103 176 Q111 178 115 166 Q111 128 117 95 Z" fill="#6b442a" stroke="#2d1b12" stroke-width="3" stroke-linejoin="round"/>
+            <path class="hair-strand-right" d="M183 88 Q194 128 187 176 Q179 178 175 166 Q179 128 173 95 Z" fill="#6b442a" stroke="#2d1b12" stroke-width="3" stroke-linejoin="round"/>
+
+            <path d="M105 97 Q108 58 145 58 Q182 58 185 97 Q175 86 167 98 Q159 83 151 96 Q145 84 139 96 Q131 83 123 98 Q115 86 105 97 Z" fill="#6b442a" stroke="#2d1b12" stroke-width="3.2" stroke-linejoin="round"/>
+
+            <path d="M123 73 Q134 69 143 72" stroke="#9c6b49" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M153 72 Q161 70 168 74" stroke="#9c6b49" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+            <g transform="translate(174, 72) rotate(22)">
+              <path d="M0 0 L-10 -6 L-10 6 Z" fill="#ff758f" stroke="#2d1b12" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M0 0 L10 -6 L10 6 Z" fill="#ff758f" stroke="#2d1b12" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="3.5" fill="#fff0f3" stroke="#2d1b12" stroke-width="2"/>
+            </g>
+
+            <g class="state-happy">
+              <ellipse cx="118" cy="116" rx="7.5" ry="4.2" fill="#ff9ebb" opacity="0.85"/>
+              <ellipse cx="172" cy="116" rx="7.5" ry="4.2" fill="#ff9ebb" opacity="0.85"/>
+              <path d="M118 108 Q125 99 132 108" fill="none" stroke="#2d1b12" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M158 108 Q165 99 172 108" fill="none" stroke="#2d1b12" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M139 119 Q145 128 151 119 Z" fill="#ff758f" stroke="#2d1b12" stroke-width="2.2"/>
+            </g>
+
+            <g class="state-angry">
+              <ellipse cx="118" cy="116" rx="8" ry="4.5" fill="#e63946" opacity="0.55"/>
+              <ellipse cx="172" cy="116" rx="8" ry="4.5" fill="#e63946" opacity="0.55"/>
+              <path d="M116 98 L133 105" stroke="#2d1b12" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M174 98 L157 105" stroke="#2d1b12" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="125" cy="110" r="4.2" fill="#2d1b12"/>
+              <circle cx="165" cy="110" r="4.2" fill="#2d1b12"/>
+              <circle cx="123.5" cy="108.5" r="1.3" fill="#ffffff"/>
+              <circle cx="163.5" cy="108.5" r="1.3" fill="#ffffff"/>
+              <path d="M137 123 Q141 118 145 122 Q149 118 153 123" fill="none" stroke="#2d1b12" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g id="teddy-bear">
+            <circle cx="48" cy="114" r="11" fill="#b07d56" stroke="#2d1b12" stroke-width="3"/>
+            <circle cx="94" cy="114" r="11" fill="#b07d56" stroke="#2d1b12" stroke-width="3"/>
+            <ellipse cx="71" cy="168" rx="26" ry="24" fill="#b07d56" stroke="#2d1b12" stroke-width="3"/>
+            <ellipse id="bear-wave-arm" cx="96" cy="148" rx="12" ry="8" transform="rotate(-25 96 148)" fill="#b07d56" stroke="#2d1b12" stroke-width="3"/>
+            <ellipse cx="71" cy="136" rx="29" ry="24" fill="#b07d56" stroke="#2d1b12" stroke-width="3"/>
+            <ellipse cx="71" cy="143" rx="10" ry="8" fill="#ede0d4"/>
+            <circle cx="59" cy="134" r="3" fill="#2d1b12"/>
+            <circle cx="83" cy="134" r="3" fill="#2d1b12"/>
+            <ellipse cx="71" cy="140" rx="3.5" ry="2.5" fill="#2d1b12"/>
+            <path d="M67 145 Q71 148 75 145" fill="none" stroke="#2d1b12" stroke-width="2" stroke-linecap="round"/>
+            <path d="M71 160 L59 154 L59 166 Z" fill="#ff8fa3" stroke="#2d1b12" stroke-width="2"/>
+            <path d="M71 160 L83 154 L83 166 Z" fill="#ff8fa3" stroke="#2d1b12" stroke-width="2"/>
+            <circle cx="71" cy="160" r="3.5" fill="#ff4d6d" stroke="#2d1b12" stroke-width="1.8"/>
+          </g>
+
+          <ellipse cx="107" cy="168" rx="11" ry="9" fill="#ffe5d9" stroke="#2d1b12" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="terminal-box">
+      <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">love_check.sh</span>
+      </div>
+
+      <div class="terminal-body">
+        <div class="cmd-line">$ ./access --verify-love --awas-ngambek!!</div>
+        <div class="cmd-sub">[ status ] mendeteksi kucing besar lupa nyapa</div>
+
+        <button id="trigger-btn" type="button">
+          click here, but call me first✨
+        </button>
+
+        <div id="keyword-section">
+          <label for="keyword-input" class="prompt-label">
+            &gt; Panggil Lin apa dulu biar pintunya mau kebuka?
+          </label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="keyword-input"
+              placeholder="Ketik kata kuncinya..."
+              autocomplete="off"
+            />
+            <button id="submit-btn" type="button">Enter</button>
+          </div>
+          <div id="status-msg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="main-content">
+    <div class="hero-card">
+      <span class="badge">ACCESS GRANTED • FOR MA BOYFIEE</span>
+      <h1>Selamat Datang, Kakaa! 💖</h1>
+      <p>
+        Website kecil ini dibuat khusus buat kakaa. Pilih mood kakaa hari ini atau mainin game tangkap camilan manis Lin di bawah!
+      </p>
+    </div>
+
+    <!-- Kartu Ucapan & Cerita -->
+    <section class="section-card">
+      <h2 class="section-title">🌷 Vanilla-Rose Card</h2>
+      <p class="section-subtitle">Ketuk salah satu kartu untuk membaca catatan kecil dari Lin:</p>
+
+      <div class="memory-tabs">
+        <button class="memory-btn active" type="button" data-memory="0">
+          <span>CARD #01</span>
+          The Cat
+        </button>
+        <button class="memory-btn" type="button" data-memory="1">
+          <span>CARD #02</span>
+          Our Diary
+        </button>
+        <button class="memory-btn" type="button" data-memory="2">
+          <span>CARD #03</span>
+          What Lin Feels
+        </button>
+      </div>
+
+      <div id="memory-detail" class="memory-detail">
+        Kaka kaya kucing besar! Kaka nya aja besar tapi kalau manja lucu kaya kucing!^^.
+      </div>
+    </section>
+
+    <!-- Game #1: Mood & Craving Radar -->
+    <section class="section-card">
+      <h2 class="section-title">📡 Mood &amp; Craving Radar</h2>
+      <p class="section-subtitle">Pilih kondisi kaka sekarang, tambah catatan kalau mau, lalu kirim sinyal ke Lin!</p>
+
+      <div class="mood-grid">
+        <button class="mood-chip selected" type="button" data-mood="capek">💼 Lagi Capek</button>
+        <button class="mood-chip" type="button" data-mood="lapar">🍜 Pengen Jajan</button>
+        <button class="mood-chip" type="button" data-mood="ngantuk">😴 Mode Ngantuk</button>
+        <button class="mood-chip" type="button" data-mood="kangen">💕 Lagi Kangen</button>
+      </div>
+
+      <div class="radar-controls">
+        <input
+          id="radar-note-input"
+          class="radar-note-input"
+          type="text"
+          placeholder="Opsional: tulis detail jajan / keluhan kecil..."
+          maxlength="80"
+        />
+        <button id="send-radar-btn" class="primary-action-btn" type="button">
+          Kirim Sinyal ✨
+        </button>
+      </div>
+
+      <div id="radar-output" class="radar-output">
+        <div class="radar-tag">[RADAR READY] Menunggu sinyal dari Kakaa...</div>
+        <div>Pilih salah satu kondisi di atas lalu klik "Kirim Sinyal ✨".</div>
+        <span class="radar-prescription">&gt; Resep Lin: Siap sedia peluk &amp; dukungan penuh!</span>
+      </div>
+    </section>
+
+    <!-- Game #2: Catch Sweet Treats, Dodge Ngambek -->
+    <section class="section-card">
+      <h2 class="section-title">🍰 Catch Sweet Treats, Dodge "Ngambek"</h2>
+      <p class="section-subtitle">Ketuk camilan manis (<strong>🍰, 🧋, 🍓</strong>) untuk dapat poin, dan hindari ikon <strong>😤</strong> jangan sampai diketuk!</p>
+
+      <div class="arcade-hud">
+        <span id="arcade-score" class="hud-stat">Skor: 0</span>
+        <span id="arcade-time" class="hud-stat">Waktu: 20s</span>
+        <span id="arcade-best" class="hud-stat">Terbaik: 0</span>
+      </div>
+
+      <div id="arcade-arena" class="arcade-arena">
+        <div id="arcade-overlay" class="arcade-overlay">
+          <p>
+            Tangkap camilan manis sebelum jatuh! Kalau ketuk <strong>😤</strong>, skor berkurang 3 poin. Target seru: <strong>12+ poin</strong>.
+          </p>
+          <button id="start-arcade-btn" class="primary-action-btn" type="button">
+            Mulai Main 🎮
+          </button>
+        </div>
+      </div>
+
+      <div id="arcade-status" class="arcade-status"></div>
+    </section>
+
+    <div class="footer-actions">
+      <button id="lock-again-btn" class="secondary-btn" type="button">
+        🔒 Kunci Lagi (Tes Gatekeeper)
+      </button>
+    </div>
+  </main>
+
+  <script>
+    /* ================= GATEKEEPER ================= */
+    const triggerBtn = document.getElementById('trigger-btn');
+    const keywordSection = document.getElementById('keyword-section');
+    const keywordInput = document.getElementById('keyword-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMsg = document.getElementById('status-msg');
+    const character = document.getElementById('character');
+    const speechBubble = document.getElementById('speech-bubble');
+    const gatekeeper = document.getElementById('gatekeeper');
+    const mainContent = document.getElementById('main-content');
+
+    const SECRET_KEYWORD = 'baby';
+    let wrongAttempts = 0;
+
+    character.addEventListener('click', () => {
+      if (!character.classList.contains('is-angry')) {
+        speechBubble.textContent = 'Cie nge-tap Lin~ buruan klik tombol di bawah Kakaa xixi!';
+      } else {
+        speechBubble.textContent = 'Jangan di-tap dulu, Lin lagi ngambek! Panggil yang bener! 😤';
+      }
+    });
+
+    triggerBtn.addEventListener('click', () => {
+      keywordSection.classList.add('open');
+      speechBubble.textContent = 'Ayo panggil Lin dulu baru boleh masuk~';
+      speechBubble.classList.remove('angry-bubble');
+      character.classList.remove('is-angry');
+
+      setTimeout(() => {
+        keywordInput.focus();
+        keywordInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 250);
+    });
+
+    keywordInput.addEventListener('focus', () => {
+      setTimeout(() => {
+        keywordInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    });
+
+    function checkKeyword() {
+      const userAnswer = keywordInput.value.trim().toLowerCase();
+
+      if (!userAnswer) {
+        statusMsg.textContent = '⚠️ Kosong tuh! Masa panggilannya angin doang?';
+        statusMsg.className = 'status-error';
+        return;
+      }
+
+      if (userAnswer === SECRET_KEYWORD) {
+        character.classList.remove('is-angry');
+        speechBubble.classList.remove('angry-bubble');
+        speechBubble.textContent = 'Nah gitu dong kaa! Silakan masuk~';
+        statusMsg.textContent = '✔ Panggilan diterima! Membuka pintu hati...';
+        statusMsg.className = 'status-success';
+
+        setTimeout(() => {
+          gatekeeper.classList.add('unlocked');
+          mainContent.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 900);
+      } else {
+        wrongAttempts++;
+        character.classList.add('is-angry');
+        speechBubble.classList.add('angry-bubble');
+
+        character.classList.remove('angry-shake');
+        void character.offsetWidth;
+        character.classList.add('angry-shake');
+
+        const angryQuotes = [
+          'Hmph! Salah! Masa lupa manggil Lin apa?! 😤💢',
+          'Kok gitu sih manggilnya?! Lin ngambek beneran nih! 😠',
+          'Bukan ituu! 4 huruf, depannya B, manis banget! 😤'
+        ];
+
+        speechBubble.textContent = angryQuotes[(wrongAttempts - 1) % angryQuotes.length];
+        statusMsg.textContent = `✖ Ditolak! "${keywordInput.value}" bukan kata kuncinya.`;
+        statusMsg.className = 'status-error';
+        keywordInput.value = '';
+        keywordInput.focus();
+      }
+    }
+
+    submitBtn.addEventListener('click', checkKeyword);
+    keywordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkKeyword();
+    });
+
+    /* ================= MEMORY CARDS ================= */
+    const memories = [
+      'Kakaa itu kucing besar! Nda mau dibilang lucu, padahal emang lucuu kaya miaww!',
+      'Sehari engga manja pasti rewel, xixixi. We have to huggiee every day every night!',
+      'Lin bersyukur punyaa kakaaa! Sayang kaka banyak banyaaakkk!!'
+    ];
+
+    const memoryBtns = document.querySelectorAll('.memory-btn');
+    const memoryDetail = document.getElementById('memory-detail');
+
+    memoryBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        memoryBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        memoryDetail.textContent = memories[Number(btn.getAttribute('data-memory'))];
+      });
+    });
+
+    /* ================= GAME #1: MOOD & CRAVING RADAR ================= */
+    const moodChips = document.querySelectorAll('.mood-chip');
+    const radarNoteInput = document.getElementById('radar-note-input');
+    const sendRadarBtn = document.getElementById('send-radar-btn');
+    const radarOutput = document.getElementById('radar-output');
+
+    const moodResponses = {
+      capek: {
+        label: 'LAGI CAPEK',
+        msg: 'UMUMUMU! Hari ini kakaa kereen!! Nanti kitaa huggieee yaa^^',
+        resep: 'Wajib istirahat sebentar, minum air putih, dan jauhin si kotak dari radar kamuu ya kakaa!'
+      },
+      lapar: {
+        label: 'PENGEN JAJAN',
+        msg: 'Dingdong! Alarm jajan darurat aktif! Peyutnyaa nda boleeehh kosong yaa kaka!!',
+        resep: 'Cepet pap mam atau konfirm ke Lin sekarang!'
+      },
+      ngantuk: {
+        label: 'MODE NGANTUK',
+        msg: 'Mata mulai berat ya? Jangan dipaksain kalau memang waktunya rehat.',
+        resep: 'Power nap singkat atau rebahan manis dulu biar baterainya penuh lagi! Kalau udah malam, ayo kita huggiee!!'
+      },
+      kangen: {
+        label: 'LAGI KANGEN',
+        msg: 'Sinyal kangen diterima 100%! Lin juga kangeeennnn!!',
+        resep: 'Kirim satu pesan manis atau peyuk dulu sebelum lanjut aktivitas!^^'
+      }
+    };
+
+    let selectedMood = 'capek';
+
+    moodChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        moodChips.forEach((c) => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        selectedMood = chip.getAttribute('data-mood');
+      });
+    });
+
+    sendRadarBtn.addEventListener('click', () => {
+      const data = moodResponses[selectedMood];
+      const note = radarNoteInput.value.trim();
+      const noteLine = note ? `<div>&gt; Catatan Kakaa: "${note}"</div>` : '';
+
+      radarOutput.innerHTML = `
+        <div class="radar-tag">[SINYAL TERKIRIM] Mode: ${data.label}</div>
+        <div>&gt; Respon Lin: ${data.msg}</div>
+        ${noteLine}
+        <span class="radar-prescription">&gt; Resep Pemulihan: ${data.resep}</span>
+      `;
+    });
+
+    /* ================= GAME #2: CATCH SWEET TREATS, DODGE NGAMBEK ================= */
+    const arcadeArena = document.getElementById('arcade-arena');
+    const arcadeOverlay = document.getElementById('arcade-overlay');
+    const startArcadeBtn = document.getElementById('start-arcade-btn');
+    const arcadeScoreEl = document.getElementById('arcade-score');
+    const arcadeTimeEl = document.getElementById('arcade-time');
+    const arcadeBestEl = document.getElementById('arcade-best');
+    const arcadeStatusEl = document.getElementById('arcade-status');
+
+    let score = 0;
+    let bestScore = 0;
+    let timeLeft = 20;
+    let isPlaying = false;
+    let spawnTimer = null;
+    let countdownTimer = null;
+
+    function clearFallingItems() {
+      const items = arcadeArena.querySelectorAll('.falling-item');
+      items.forEach((el) => el.remove());
+    }
+
+    function spawnItem() {
+      if (!isPlaying) return;
+
+      const isAngryTrap = Math.random() < 0.28;
+      const treats = ['🍰', '🧋', '🍓'];
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'falling-item';
+      item.textContent = isAngryTrap ? '😤' : treats[Math.floor(Math.random() * treats.length)];
+
+      const maxLeft = Math.max(12, arcadeArena.clientWidth - 48);
+      const startX = Math.floor(Math.random() * maxLeft);
+      let y = -36;
+      const speed = 2.1 + Math.random() * 1.6;
+
+      item.style.left = `${startX}px`;
+      item.style.top = `${y}px`;
+      item.style.background = 'transparent';
+      item.style.border = 'none';
+
+      item.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        if (!isPlaying) return;
+
+        if (isAngryTrap) {
+          score = Math.max(0, score - 3);
+          arcadeStatusEl.textContent = 'Hmph! Ketuk 😤 (-3 poin). Hati-hati, Lin lagi ngambek!';
+        } else {
+          score += 2;
+          arcadeStatusEl.textContent = 'Yummy! Camilan manis tertangkap (+1 poin)!';
+        }
+
+        arcadeScoreEl.textContent = `Skor: ${score}`;
+        item.remove();
+      });
+
+      arcadeArena.appendChild(item);
+
+      function fallStep() {
+        if (!isPlaying || !item.isConnected) return;
+        y += speed;
+        item.style.top = `${y}px`;
+
+        if (y < arcadeArena.clientHeight + 10) {
+          requestAnimationFrame(fallStep);
+        } else {
+          item.remove();
+        }
+      }
+
+      requestAnimationFrame(fallStep);
+    }
+
+    function finishGame() {
+      isPlaying = false;
+      clearInterval(spawnTimer);
+      clearInterval(countdownTimer);
+      clearFallingItems();
+
+      if (score > bestScore) {
+        bestScore = score;
+        arcadeBestEl.textContent = `Terbaik: ${bestScore}`;
+      }
+
+      if (score >= 25) {
+        arcadeStatusEl.textContent = `🎉 Hebat banget! Skor kamu ${score} — Lin kasih 1 kiss yaa!^^`;
+      } else {
+        arcadeStatusEl.textContent = `Waktu habis! Skor kamu ${score}. Coba lagi yuk buat tembus 12+ poin!`;
+      }
+
+      startArcadeBtn.textContent = 'Main Lagi 🔄';
+      arcadeOverlay.classList.remove('hidden');
+    }
+
+    startArcadeBtn.addEventListener('click', () => {
+      score = 0;
+      timeLeft = 20;
+      isPlaying = true;
+
+      arcadeScoreEl.textContent = 'Skor: 0';
+      arcadeTimeEl.textContent = 'Waktu: 20s';
+      arcadeStatusEl.textContent = 'Ayo tangkap camilan manisnya!';
+      arcadeOverlay.classList.add('hidden');
+      clearFallingItems();
+
+      spawnItem();
+      spawnTimer = setInterval(spawnItem, 680);
+
+      countdownTimer = setInterval(() => {
+        timeLeft--;
+        arcadeTimeEl.textContent = `Waktu: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          finishGame();
+        }
+      }, 1000);
+    });
+
+    /* ================= LOCK AGAIN BUTTON ================= */
+    const lockAgainBtn = document.getElementById('lock-again-btn');
+    lockAgainBtn.addEventListener('click', () => {
+      isPlaying = false;
+      clearInterval(spawnTimer);
+      clearInterval(countdownTimer);
+      clearFallingItems();
+
+      mainContent.classList.remove('visible');
+      gatekeeper.classList.remove('unlocked');
+      keywordSection.classList.remove('open');
+      keywordInput.value = '';
+      statusMsg.textContent = '';
+      character.classList.remove('is-angry');
+      speechBubble.classList.remove('angry-bubble');
+      speechBubble.textContent = 'Hai Kakaa~ Lin disinii!^^';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
