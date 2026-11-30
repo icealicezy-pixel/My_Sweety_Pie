@@ -1024,42 +1024,42 @@
         </svg>
       </div>
 
-      <span class="badge">ACCESS GRANTED • FOR BABY</span>
-      <h1>Selamat Datang, Baby! 💖</h1>
+      <span class="badge">ACCESS GRANTED • FOR KAKAA</span>
+      <h1>Selamat Datang Kakaa!^^</h1>
       <p>
-        Website kecil ini dibuat khusus buat kamu. Pilih mood kamu hari ini atau mainkan game tangkap camilan manis Lin di bawah!
+        Website kecil ini dibuat khusus buat Kakaa. Pilih mood Kakaa hari ini atau mainkan game tangkap camilan manis Lin di bawah!
       </p>
     </div>
 
-    <!-- Kartu Ucapan & Cerita -->
+    <!-- Vanilla-Rose Card -->
     <section class="section-card">
-      <h2 class="section-title">🌷 Kartu Cerita Kita</h2>
+      <h2 class="section-title">🌷 Vanilla-Rose Card</h2>
       <p class="section-subtitle">Ketuk salah satu kartu untuk membaca catatan kecil dari Lin:</p>
 
       <div class="memory-tabs">
         <button class="memory-btn active" type="button" data-memory="0">
           <span>CARD #01</span>
-          Awal Nyapa
+          My Boyfie
         </button>
         <button class="memory-btn" type="button" data-memory="1">
           <span>CARD #02</span>
-          Obrolan Seru
+          Our Daily
         </button>
         <button class="memory-btn" type="button" data-memory="2">
           <span>CARD #03</span>
-          Catatan Lin
+          Lin's Diary
         </button>
       </div>
 
       <div id="memory-detail" class="memory-detail">
-        Dari sapaan sederhana sampai jadi tempat pulang paling nyaman. Selalu seru kalau sudah ngobrol sama kamu.
+        My lovely, kakaa pacar, Baskara, my "Mantep" Boyfie, but sometime he's more adorable than me!!
       </div>
     </section>
 
     <!-- Game #1: Mood & Craving Radar -->
     <section class="section-card">
       <h2 class="section-title">📡 Mood &amp; Craving Radar</h2>
-      <p class="section-subtitle">Pilih kondisi kamu sekarang, tambah catatan kalau mau, lalu kirim sinyal ke Lin!</p>
+      <p class="section-subtitle">Pilih kondisi Kakaa sekarang, tambah catatan kalau mau, lalu kirim sinyal ke Lin!</p>
 
       <div class="mood-grid">
         <button class="mood-chip selected" type="button" data-mood="capek">💼 Lagi Capek</button>
@@ -1082,7 +1082,7 @@
       </div>
 
       <div id="radar-output" class="radar-output">
-        <div class="radar-tag">[RADAR READY] Menunggu sinyal dari baby...</div>
+        <div class="radar-tag">[RADAR READY] Menunggu sinyal dari Kakaa...</div>
         <div>Pilih salah satu kondisi di atas lalu klik "Kirim Sinyal ✨".</div>
         <span class="radar-prescription">&gt; Resep Lin: Siap sedia peluk &amp; dukungan penuh!</span>
       </div>
@@ -1269,7 +1269,7 @@
         playUnlockFanfare();
         character.classList.remove('is-angry');
         speechBubble.classList.remove('angry-bubble');
-        speechBubble.textContent = 'Nah gitu dong baby! Silakan masuk~ 💕✨';
+        speechBubble.textContent = 'Nah gitu dong Kakaa! Silakan masuk~ 💕✨';
         statusMsg.textContent = '✔ Panggilan diterima! Membuka pintu hati...';
         statusMsg.className = 'status-success';
 
@@ -1308,11 +1308,11 @@
       if (e.key === 'Enter') checkKeyword();
     });
 
-    /* ================= MEMORY CARDS ================= */
+    /* ================= VANILLA-ROSE CARD ================= */
     const memories = [
-      'Dari sapaan sederhana sampai jadi tempat pulang paling nyaman. Selalu seru kalau sudah ngobrol sama kamu.',
-      'Hal-hal kecil yang sering kita bahas kadang justru paling bikin ketawa dan bikin hari terasa lebih ringan.',
-      'Terima kasih sudah selalu ada dan sabar. Semoga ke depannya makin banyak cerita seru yang bisa kita bikin bareng!'
+      'My lovely, kakaa pacar, Baskara, my "Mantep" Boyfie, but sometime he\'s more adorable than me!!',
+      'No huggiee, no life! Gak huggie, bisa rewel xixixi',
+      'Lin seneng bangeeettt bisaaa punyaaa kakaaa. Selalu sama Lin ya kakaaa, sayang kakaa banyak banyaaaakkk!^^'
     ];
 
     const memoryBtns = document.querySelectorAll('.memory-btn');
@@ -1336,23 +1336,23 @@
     const moodResponses = {
       capek: {
         label: 'LAGI CAPEK 💼',
-        msg: 'Lin denger kok! Hari ini kamu sudah berusaha keras banget.',
-        resep: 'Wajib istirahat sebentar, minum air putih, dan kurangi beban pikiran ya baby!'
+        msg: 'Makasih yaa sayangkuu, semangatnya hari ini..',
+        resep: 'Wajib istirahat sebentar, minum air putih, dan kurangi beban pikiran ya Kakaa!'
       },
       lapar: {
         label: 'PENGEN JAJAN 🍜',
-        msg: 'Alarm jajan darurat aktif! Perut tidak boleh dibiarkan kosong terlalu lama.',
-        resep: 'Silakan ajukan daftar camilan atau makanan favoritmu ke Lin sekarang!'
+        msg: 'Alarm jajan darurat aktif! Ayooo jajaan yang enaaakkk!!',
+        resep: 'Jajaan yang enak yaa sayangkuuu, nonoo nyebat, itu bukan jajan ya cintakuu..'
       },
       ngantuk: {
         label: 'MODE NGANTUK 😴',
-        msg: 'Mata mulai berat ya? Jangan dipaksain kalau memang waktunya rehat.',
-        resep: 'Power nap singkat atau rebahan manis dulu biar baterainya penuh lagi!'
+        msg: 'Mata mulai berat ya? Jangan dipaksain kalau memang waktunya istirahat.',
+        resep: 'Saatnyaaa ngecaasss! Mau huggieee n kiss??'
       },
       kangen: {
         label: 'LAGI KANGEN 💕',
-        msg: 'Sinyal kangen diterima 100%! Lin juga di sini nyemangatin terus.',
-        resep: 'Kirim satu pesan manis atau peluk virtual dulu sebelum lanjut aktivitas!'
+        msg: 'Umumu siapaaa yang kangeeenn?? Siniii manjaaa sama lin!!',
+        resep: 'Waktunyaa manjaaaaa~~'
       }
     };
 
@@ -1371,7 +1371,7 @@
       playUnlockFanfare();
       const data = moodResponses[selectedMood];
       const note = radarNoteInput.value.trim();
-      const noteLine = note ? `<div>&gt; Catatan baby: "${note}"</div>` : '';
+      const noteLine = note ? `<div>&gt; Catatan Kakaa: "${note}"</div>` : '';
 
       radarOutput.innerHTML = `
         <div class="radar-tag">[SINYAL TERKIRIM] Mode: ${data.label}</div>
@@ -1470,10 +1470,10 @@
 
       if (score >= 12) {
         playUnlockFanfare();
-        arcadeStatusEl.textContent = `🎉 Hebat banget! Skor kamu ${score} — Lin kasih bonus 1x traktir camilan sungguhan!`;
+        arcadeStatusEl.textContent = `🎉 Hebat banget! Skor Kakaa ${score} — Lin kasih bonus 1x traktir camilan sungguhan!`;
       } else {
         playPopSfx();
-        arcadeStatusEl.textContent = `Waktu habis! Skor kamu ${score}. Coba lagi yuk buat tembus 12+ poin!`;
+        arcadeStatusEl.textContent = `Waktu habis! Skor Kakaa ${score}. Coba lagi yuk buat tembus 12+ poin!`;
       }
 
       startArcadeBtn.textContent = 'Main Lagi 🔄';
